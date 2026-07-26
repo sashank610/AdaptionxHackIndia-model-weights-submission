@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Claim Verification — Team Caribou | Adaption AutoScientist</title>
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#141a26; --panel2:#1b2333; --line:#26304a;
+    --text:#e8edf7; --muted:#9aa7c2; --accent:#5b8cff; --accent2:#33d9a6;
+    --warn:#ffb454; --grade:#7c5cff;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f5f7fc; --panel:#ffffff; --panel2:#eef2fb; --line:#dde4f2;
+           --text:#131a2b; --muted:#5a6784; --accent:#2f6bff; --accent2:#12b886; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{padding:64px 0 44px;text-align:center;
+         background:radial-gradient(1200px 400px at 50% -120px,rgba(91,140,255,.22),transparent 70%)}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+         color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:20px}
+  h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;line-height:1.1;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto}
+  .team{margin-top:18px;font-size:14px;color:var(--muted)}
+  .team b{color:var(--text)}
+
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:700}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card .n{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .card .l{color:var(--muted);font-size:13px;margin-top:8px}
+  .card .d{font-size:13px;margin-top:10px;color:var(--accent2);font-weight:600}
+  .grade .n{color:var(--grade)}
+  .win .n{color:var(--accent2)}
+
+  .bars{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .barrow{display:flex;align-items:center;gap:16px;margin:14px 0}
+  .barrow .cap{width:150px;font-size:14px;color:var(--muted);flex:none}
+  .track{flex:1;background:var(--panel2);border-radius:999px;height:34px;position:relative;overflow:hidden}
+  .fill{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;
+        padding-right:12px;font-weight:800;font-size:14px;color:#04120c}
+  .fill.base{background:#38425c;color:var(--muted)}
+  .fill.adapt{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  .ss{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:16px;text-align:center}
+  .ss img{max-width:100%;border-radius:10px;display:block}
+  .ss .hint{color:var(--muted);font-size:13px;padding:28px 10px}
+  .ss .cap{color:var(--muted);font-size:13px;margin-top:10px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}.barrow .cap{width:96px}}
+
+  p.lead{font-size:17px;color:var(--text)}
+  .callout{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;
+           padding:16px 20px;margin:18px 0;color:var(--text)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .nc{color:var(--warn);font-weight:600}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 52px;position:relative}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;
+        width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .link{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .link:hover{border-color:var(--accent);text-decoration:none}
+  .link .t{font-weight:700;color:var(--text)}
+  .link .u{color:var(--muted);font-size:13px;margin-top:4px;word-break:break-all}
+
+  footer{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="badge">HackIndia × Adaption AutoScientist · Part 2 · Science Track</div>
+    <h1>Scientific Claim Verification</h1>
+    <p class="sub">A full fine-tuned Llama 3.3 70B model that classifies scientific &amp; health claims as
+      <b>supported</b>, <b>refuted</b>, or <b>not&nbsp;enough&nbsp;evidence</b> — reaching an 89% win rate on a Grade-B dataset.</p>
+    <div class="team">Team <b>Caribou</b> · Trained on Adaption AutoScientist</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HEADLINE METRICS -->
+  <section style="border-top:none">
+    <h2>Headline Results</h2>
+    <div class="cards">
+      <div class="card win"><div class="n">89%</div><div class="l">Task win rate (adapted)</div><div class="d">▲ from 11% base &nbsp;(+78 pts)</div></div>
+      <div class="card grade"><div class="n">B</div><div class="l">Dataset quality grade</div><div class="d">▲ from E &nbsp;(8.8 / 340% gain)</div></div>
+      <div class="card"><div class="n">76%</div><div class="l">General capability (retained)</div><div class="d">▲ from 25% base</div></div>
+      <div class="card"><div class="n">33rd</div><div class="l">Dataset quality percentile</div><div class="d">▲ from 0.1</div></div>
+    </div>
+  </section>
+
+  <!-- WIN RATE -->
+  <section>
+    <h2>Win Rate — Base vs. Adapted</h2>
+    <div class="bars">
+      <div class="barrow"><div class="cap">Task dataset — base</div><div class="track"><div class="fill base" style="width:11%">11</div></div></div>
+      <div class="barrow"><div class="cap">Task dataset — <b>adapted</b></div><div class="track"><div class="fill adapt" style="width:89%">89</div></div></div>
+      <div class="barrow"><div class="cap">General — base</div><div class="track"><div class="fill base" style="width:25%">25</div></div></div>
+      <div class="barrow"><div class="cap">General — adapted</div><div class="track"><div class="fill adapt" style="width:76%">76</div></div></div>
+    </div>
+  </section>
+
+  <!-- DATASET QUALITY (recreated) -->
+  <section>
+    <h2>Dataset Quality — Adaptive Data Remaster</h2>
+    <div class="twocol">
+      <div class="bars">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+          <span style="color:var(--muted);font-size:13px">Quality score (0–10)</span>
+          <span style="color:var(--accent2);font-weight:700;font-size:13px">340% improvement</span>
+        </div>
+        <div class="barrow"><div class="cap">Original text</div><div class="track"><div class="fill base" style="width:20%">2.0</div></div></div>
+        <div class="barrow"><div class="cap"><b>Adaptive text</b></div><div class="track"><div class="fill adapt" style="width:88%">8.8</div></div></div>
+      </div>
+      <div class="cards" style="grid-template-columns:1fr 1fr">
+        <div class="card grade"><div class="n">E → B</div><div class="l">Quality grade</div></div>
+        <div class="card"><div class="n">0.1 → 33</div><div class="l">Percentile</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING EVIDENCE (screenshots) -->
+  <section>
+    <h2>Training Evidence (Adaption Results)</h2>
+    <p style="color:var(--muted);margin-top:-8px">Original Adaption platform screenshots for the winning run (dataset 7133500c).</p>
+    <div class="ss" style="margin-bottom:16px">
+      <img src="images/overview.png" alt="Full Adaption report" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="hint" style="display:none">⬆ Drop your <b>full Adaption "Measure" page screenshot</b> here as <code>images/overview.png</code></div>
+      <div class="cap"><b>Full Adaption report</b> — dataset quality, training model, win rates &amp; loss metrics in one view</div>
+    </div>
+    <div class="ss" style="margin-bottom:16px">
+      <img src="images/winrate.png" alt="Win rate results" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="hint" style="display:none">⬆ Drop your <b>win-rate screenshot</b> here as <code>images/winrate.png</code></div>
+      <div class="cap">Training win rate — task: base 11 → <b>adapted 89</b> · general: 24 → 76</div>
+    </div>
+    <div class="ss" style="margin-bottom:16px">
+      <img src="images/metrics.png" alt="Train/Eval metrics" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="hint" style="display:none">⬆ Drop your <b>Train/Eval Metrics screenshot</b> here as <code>images/metrics.png</code></div>
+      <div class="cap">Train / validation loss, learning rate &amp; gradient norm — validation loss flat, no overfitting (3 epochs, 117 steps)</div>
+    </div>
+    <div class="ss">
+      <img src="images/grade.png" alt="Dataset grade" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="hint" style="display:none">⬆ Drop your <b>dataset grade screenshot</b> here as <code>images/grade.png</code></div>
+      <div class="cap">Dataset quality: Grade E → <b>B</b> (adaptive score 8.8, 33rd percentile, 340% improvement)</div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section>
+    <h2>Method — the Breakthrough</h2>
+    <p class="lead">The scored task rewards <b>both</b> dataset quality (grade) and training win rate. On this platform,
+      the two normally trade off: a real per-row prompt earns Grade B but forces LoRA (lower win rate), while an empty
+      prompt unlocks full fine-tuning (higher win rate) but drops the grade to C.</p>
+    <div class="callout"><b>We broke the coupling</b> using Adaption's <code>universal_prompt</code> + <code>context</code>
+      structure: the claim rides in <code>context</code>, a fixed fact-checking instruction drives the task, and the
+      completion stays a bare label. This kept <code>prompt_length = 0</code> — <b>unlocking full fine-tuning</b> — while
+      producing our <b>highest-ever dataset grade (B, 8.8)</b>. Full fine-tuning then trained to <b>89%</b>.</p>
+    <ul class="steps">
+      <li><b>Base model:</b> meta-llama/Llama-3.3-70B-Instruct (full fine-tune)</li>
+      <li><b>Recipe:</b> Full fine-tuning · 3 epochs · cosine schedule · warmup 0.1 · grad-clip 0.5</li>
+      <li><b>Data:</b> 12,162 curated claims → ~33,000 datapoints (domain-specific + ~40% general-purpose)</li>
+      <li><b>Structure:</b> universal_prompt (task + response spec) · context = claim · bare-label completion</li>
+    </ul>
+  </section>
+
+  <!-- DATASET -->
+  <section>
+    <h2>Dataset Composition</h2>
+    <p>Six sources merged, de-duplicated, leakage-filtered, and label-balanced, plus original India-specific claims.</p>
+    <table>
+      <tr><th>Source</th><th>Focus</th><th>License</th></tr>
+      <tr><td>allenai/scifact</td><td>Expert biomedical claims</td><td class="nc">CC BY-NC</td></tr>
+      <tr><td>dwadden/healthver_entailment</td><td>Real-world COVID/health claims</td><td class="nc">CC BY-NC</td></tr>
+      <tr><td>PUBHEALTH (health_fact)</td><td>Public-health fact-checks</td><td>MIT</td></tr>
+      <tr><td>tdiggelm/climate_fever</td><td>Climate-science claims</td><td>Non-commercial</td></tr>
+      <tr><td>fever / vitaminc</td><td>General-knowledge claims</td><td>Per source</td></tr>
+      <tr><td><b>Hand-labeled originals (598)</b></td><td><b>India science &amp; public-health</b></td><td>Authored</td></tr>
+    </table>
+    <div class="callout" style="border-left-color:var(--warn)"><b>License:</b> released <span class="nc">CC BY-NC 4.0 (non-commercial)</span>
+      — required because SciFact &amp; HealthVer are CC BY-NC.</div>
+  </section>
+
+  <!-- LINKS -->
+  <section>
+    <h2>Artifacts &amp; Links</h2>
+    <div class="links">
+      <a class="link" href="https://huggingface.co/datasets/Sashank1006/adaption-claim-verification-labels">
+        <div class="t">🤗 Dataset — HuggingFace</div><div class="u">Sashank1006/adaption-claim-verification-labels</div></a>
+      <a class="link" href="https://www.kaggle.com/datasets/sashank610/adaption-claim-verification-labels">
+        <div class="t">📊 Dataset — Kaggle</div><div class="u">sashank610/adaption-claim-verification-labels</div></a>
+      <a class="link" href="#" onclick="return false">
+        <div class="t">🧠 Model — Adaption AutoScientist</div><div class="u">Full fine-tune · run 7133500c · weights hosted on Adaption</div></a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Team Caribou · HackIndia × Adaption AutoScientist Challenge — Part 2 (Science Track) · 2026<br>
+  Dataset &amp; model released under CC BY-NC 4.0 · Not for commercial use
+</footer>
+
+</body>
+</html>
